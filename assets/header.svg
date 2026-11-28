@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 300" width="1280" height="300">
+  <defs>
+    <linearGradient id="paperBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF7F0"/>
+      <stop offset="100%" stop-color="#F2ECE0"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#E5DEC9" stroke-width="0.7"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="300" rx="14" fill="url(#paperBg)" stroke="#DCD2C0" stroke-width="1.5"/>
+  <rect width="1280" height="300" rx="14" fill="url(#grid)" opacity="0.55"/>
+
+  <!-- Subtle top & bottom editorial rule -->
+  <line x1="56" y1="38" x2="1224" y2="38" stroke="#D5CBB8" stroke-width="1"/>
+  <line x1="56" y1="262" x2="1224" y2="262" stroke="#D5CBB8" stroke-width="1"/>
+
+  <!-- Kicker stamp -->
+  <rect x="56" y="56" width="142" height="24" rx="4" fill="#1F1A15"/>
+  <text x="127" y="72" text-anchor="middle" fill="#FAF7F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">SURVEY · 2026</text>
+  <text x="212" y="72" fill="#6E6355" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.2">PERSON · VEHICLE · ANIMAL · VESSEL · VISION-LANGUAGE MODELS</text>
+
+  <!-- Main serif title -->
+  <text x="56" y="132" fill="#1F1A15" font-family="Georgia, 'Times New Roman', Times, serif" font-size="42" font-weight="700" letter-spacing="-0.6">Unsupervised Object Re-Identification</text>
+  <!-- Warm editorial marker highlight under key phrase -->
+  <rect x="56" y="168" width="356" height="11" rx="3" fill="#F6D77A" opacity="0.85"/>
+  <text x="56" y="175" fill="#3B342B" font-family="Georgia, 'Times New Roman', Times, serif" font-size="25" font-style="italic">Recent Advances, Challenges, and Future Directions</text>
+
+  <!-- Concise academic summary -->
+  <text x="56" y="216" fill="#5A5044" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5">A mechanism-oriented synthesis of label-free identity association across tasks, modalities, and object categories.</text>
+  <text x="56" y="240" fill="#7D7264" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5">135+ Curated Methods  ·  48 Public Benchmarks  ·  5 Research Taxonomies  ·  Interactive Project Page</text>
+
+  <!-- Right-hand minimal vector motif: Cross-camera embeddings & dual centroids -->
+  <g transform="translate(955, 64)">
+    <rect x="0" y="0" width="268" height="172" rx="10" fill="#FFFDF9" stroke="#D8CEBC" stroke-width="1.2"/>
+    <text x="16" y="24" fill="#7D7264" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.1">LATENT IDENTITY SPACE</text>
+    <!-- Cluster 1 (Teal) -->
+    <circle cx="68" cy="76" r="28" fill="#D5ECE5" opacity="0.65" stroke="#3B9883" stroke-width="1" stroke-dasharray="3,3"/>
+    <circle cx="56" cy="70" r="5" fill="#3B9883"/>
+    <circle cx="79" cy="65" r="5" fill="#3B9883"/>
+    <circle cx="66" cy="89" r="5" fill="#3B9883"/>
+    <polygon points="68,70 73,80 63,80" fill="#1F1A15"/>
+    <!-- Cluster 2 (Indigo) -->
+    <circle cx="194" cy="74" r="28" fill="#E6E2F8" opacity="0.7" stroke="#5A4FCF" stroke-width="1" stroke-dasharray="3,3"/>
+    <circle cx="182" cy="68" r="5" fill="#5A4FCF"/>
+    <circle cx="205" cy="66" r="5" fill="#5A4FCF"/>
+    <circle cx="195" cy="87" r="5" fill="#5A4FCF"/>
+    <polygon points="194,68 199,78 189,78" fill="#1F1A15"/>
+    <!-- Cluster 3 (Amber) -->
+    <circle cx="132" cy="130" r="25" fill="#F8E6C6" opacity="0.7" stroke="#D98E2B" stroke-width="1" stroke-dasharray="3,3"/>
+    <circle cx="121" cy="127" r="5" fill="#D98E2B"/>
+    <circle cx="143" cy="124" r="5" fill="#D98E2B"/>
+    <circle cx="132" cy="141" r="5" fill="#D98E2B"/>
+    <polygon points="132,124 137,134 127,134" fill="#1F1A15"/>
+    <!-- Cross-cluster repulsion / VLM anchor lines -->
+    <line x1="94" y1="76" x2="166" y2="74" stroke="#B8AEA0" stroke-width="1.1" stroke-dasharray="4,3"/>
+    <line x1="88" y1="96" x2="112" y2="115" stroke="#B8AEA0" stroke-width="1.1" stroke-dasharray="4,3"/>
+    <line x1="174" y1="95" x2="150" y2="115" stroke="#B8AEA0" stroke-width="1.1" stroke-dasharray="4,3"/>
+  </g>
+</svg>

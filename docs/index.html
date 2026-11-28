@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Unsupervised Object Re-Identification · Survey, Taxonomy &amp; Benchmark Atlas</title>
+  <meta name="description" content="Companion project page for 'Unsupervised Object Re-Identification: Recent Advances, Challenges, and Future Directions' — covering persons, vehicles, animals, vessels, and VLM-guided Re-ID."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/style.css"/>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='7' fill='%231F1A15'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23F6D77A' font-family='Georgia,serif' font-size='15' font-weight='700'%3ER%3C/text%3E%3C/svg%3E"/>
+</head>
+<body id="top">
+
+<!-- ============================== NAV ============================== -->
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <span class="brand-mark">ID</span>
+      <span>Unsup-ObjReID</span>
+    </a>
+    <div class="nav-links">
+      <a href="#abstract">Abstract</a>
+      <a href="#surveys">Surveys</a>
+      <a href="#taxonomy">Taxonomy</a>
+      <a href="#vlm">VLM &amp; Dual-Centroid</a>
+      <a href="#explorer">Literature</a>
+      <a href="#datasets">48 Benchmarks</a>
+      <a href="#bibtex" class="nav-cta">Cite BibTeX</a>
+    </div>
+  </div>
+  <div class="progress" id="progress"></div>
+</nav>
+
+<!-- ============================== HERO ============================== -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="stamp">
+        <span class="st">Survey 2026</span>
+        <span class="sep">Person · Vehicle · Animal · Vessel · VLMs</span>
+      </div>
+      <h1 class="hero-title">Unsupervised <em>Object</em> Re-Identification</h1>
+      <p class="hero-q">
+        How can visual and multimodal models construct reliable identity supervision across non-overlapping cameras when target labels are
+        <span class="squig">absent<svg viewBox="0 0 180 12" preserveAspectRatio="none"><path d="M2 8 C 34 2, 62 11, 96 5 S 146 3, 178 7"/></svg></span>?
+      </p>
+      <p class="hero-sub">
+        <b>Unsupervised Object Re-Identification: Recent Advances, Challenges, and Future Directions</b><br/>
+        A mechanism-oriented synthesis spanning 5 research areas, 135+ curated works, and 48 audited benchmarks.
+      </p>
+      <div class="hero-btns">
+        <a class="btn solid" href="#bibtex">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+          Cite Survey
+        </a>
+        <a class="btn" href="https://github.com/jackchen69/Awesome-Unsupervised-Object-Re-Identification" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>
+          GitHub Repository
+        </a>
+        <a class="btn" href="#explorer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          Explore Papers
+        </a>
+        <a class="btn" href="#datasets">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+          48 Datasets
+        </a>
+      </div>
+    </div>
+
+    <!-- Live Synthesis Card -->
+    <aside class="hero-card" aria-label="Key synthesis takeaway">
+      <div class="note-top">
+        <span>Mechanism Takeaway</span>
+        <span class="pill img" id="notePill">Image Re-ID</span>
+      </div>
+      <div class="note-body">
+        <span id="noteText"></span><span class="caret"></span>
+      </div>
+      <div class="note-meta">
+        <span id="noteMeta">Section 4.1</span>
+        <span>Click figures below to zoom</span>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<!-- ============================== STAT STRIP ============================== -->
+<div class="stats-band">
+  <div class="wrap stats-grid">
+    <div class="stat-item">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Object Categories (Person · Vehicle · Animal · Vessel)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">5 + VLM</div>
+      <div class="stat-label">Core Task Areas &amp; Multimodal Synthesis</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">48</div>
+      <div class="stat-label">Audited Benchmarks &amp; Synthetic/Unlabeled Corpora</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">12</div>
+      <div class="stat-label">Prior Surveys Systematically Contrasted</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">+1.2%</div>
+      <div class="stat-label">mAP Gain via Visual-Textual Dual Centroids</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== §01 ABSTRACT & PIPELINE ============================== -->
+<section class="sec" id="abstract">
+  <div class="wrap">
+    <div class="abs-grid">
+      <blockquote class="pull-quote">
+        “Appearance shifts, camera biases, and modality gaps yield noisy pseudo-labels that self-training can reinforce—demanding a synthesis of how supervision is built and verified across objects.”
+      </blockquote>
+      <div class="abs-text">
+        <div class="kicker"><span class="num">§ 01</span> Abstract &amp; Problem Formulation</div>
+        <p>
+          Unsupervised object re-identification reduces cross-camera annotation costs but depends on <span class="hl">uncertain identity associations</span>. While clustering and contrastive learning provide reusable foundations, the evidence that reliably distinguishes identities changes substantially across static images, noisy video tracklets, visible-infrared/text modalities, cloth-changing scenarios, and deformable wildlife or maritime vessels.
+        </p>
+        <p>
+          This survey examines learning mechanisms across <b>persons, vehicles, animals, and vessels</b>, analyzing their supervision assumptions (<code>UDA</code> vs. <code>USL</code>, camera/tracklet metadata, human parsing, and pretraining priors), complementary roles, and failure modes, alongside a dedicated investigation of <b>Vision-Language Model (VLM)</b> text augmentation, prompt learning, and dual-centroid supervision.
+        </p>
+      </div>
+    </div>
+
+    <div class="fig-frame">
+      <img src="assets/figs/fig1_reid_process.png" alt="Figure 1: Generic object Re-ID process"/>
+      <div class="fig-cap">
+        <b>Figure 1 (Survey).</b> The generic object Re-ID process across persons, vehicles, animals, and vessels: visual images, video frames, or natural-language queries are encoded into a discriminative embedding space to rank matching identities at the top of a non-overlapping cross-camera gallery.
+      </div>
+    </div>
+
+    <div class="two-col-figs">
+      <div class="fig-frame" style="margin-top:0">
+        <img src="assets/figs/fig3a_sup_vs_unsup.png" alt="Supervised vs Unsupervised Re-ID"/>
+        <div class="fig-cap"><b>Learning Paradigms (a).</b> Supervised training relies on manual identity labels, whereas unsupervised Re-ID alternates feature clustering, pseudo-label generation, and optimization.</div>
+      </div>
+      <div class="fig-frame" style="margin-top:0">
+        <img src="assets/figs/fig3b_uda_vs_usl.png" alt="UDA vs USL Re-ID"/>
+        <div class="fig-cap"><b>Supervision Regimes (b).</b> Unsupervised Domain Adaptation (UDA) leverages labeled source identities; purely Unsupervised Learning (USL) requires no labeled Re-ID source dataset.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== §02 SURVEY COMPARISON ============================== -->
+<section class="sec" id="surveys">
+  <div class="wrap">
+    <div class="kicker"><span class="num">§ 02</span> Positioning</div>
+    <h2 class="sec-title">Comparison with Representative Re-ID Surveys.</h2>
+    <p class="sec-lede">
+      Prior surveys focus either on general/modality-specific person Re-ID, single non-human object categories, or person-only unsupervised reviews. Our contribution is a cross-object, mechanism-oriented synthesis of unsupervised Re-ID.
+    </p>
+
+    <div class="table-card">
+      <table class="ed-table">
+        <thead>
+          <tr>
+            <th>Survey</th>
+            <th>Venue</th>
+            <th class="center">Person</th>
+            <th class="center">Vehicle</th>
+            <th class="center">Animal</th>
+            <th class="center">Vessel</th>
+            <th class="center">Unsup. Only</th>
+            <th>Primary Organizing Focus</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Khan &amp; Ullah</td><td>CVIU'19</td><td class="center crs">×</td><td class="center chk">✓</td><td class="center crs">×</td><td class="center crs">×</td><td class="center crs">×</td><td>Vision-based vehicle matching methods, benchmarks, and visual challenges</td></tr>
+          <tr><td>Dai &amp; Luo</td><td>JNM'21</td><td class="center chk">✓</td><td class="center crs">×</td><td class="center crs">×</td><td class="center crs">×</td><td class="center chk">✓</td><td>Early unsupervised person Re-ID via clustering, GANs, co-training, and UDA</td></tr>
+          <tr><td>Ye et al.</td><td>TPAMI'22</td><td class="center chk">✓</td><td class="center crs">×</td><td class="center crs">×</td><td class="center crs">×</td><td class="center crs">×</td><td>Closed- and open-world person Re-ID: feature/metric learning, ranking, evaluation</td></tr>
+          <tr><td>Huang et al.</td><td>Inf. Fusion'23</td><td class="center chk">✓</td><td class="center crs">×</td><td class="center crs">×</td><td class="center crs">×</td><td class="center crs">×</td><td>Visible–infrared person matching: modality-gap challenges and alignment designs</td></tr>
+          <tr><td>Zahra et al.</td><td>PR'23</td><td class="center chk">✓</td><td class="center crs">×</td><td class="center crs">×</td><td class="center crs">×</td><td class="center crs">×</td><td>Application challenges in person Re-ID: occlusion, pose/view variation, domain shift</td></tr>
+          <tr><td>Jahan et al.</td><td>Neurocomp.'24</td><td class="center chk">✓</td><td class="center crs">×</td><td class="center crs">×</td><td class="center crs">×</td><td class="center chk">✓</td><td>Unsupervised person Re-ID methods and challenges without identity labels</td></tr>
+          <tr><td>Wang et al.</td><td>IET CV'24</td><td class="center chk">✓</td><td class="center chk">✓</td><td class="center crs">×</td><td class="center crs">×</td><td class="center crs">×</td><td>Joint person/vehicle taxonomy across multi-task, generalization, and cross-modality</td></tr>
+          <tr><td>Yi et al.</td><td>Neurocomp.'25</td><td class="center crs">×</td><td class="center chk">✓</td><td class="center crs">×</td><td class="center crs">×</td><td class="center crs">×</td><td>Technical advances in vehicle Re-ID for intelligent transportation systems</td></tr>
+          <tr><td>Ye et al.</td><td>IJCV'25</td><td class="center chk">✓</td><td class="center chk">✓</td><td class="center chk">✓</td><td class="center crs">×</td><td class="center crs">×</td><td>Transformer architectures and modeling paradigms across Re-ID tasks and settings</td></tr>
+          <tr><td>Jiang et al.</td><td>Inf. Fusion'25</td><td class="center chk">✓</td><td class="center crs">×</td><td class="center crs">×</td><td class="center crs">×</td><td class="center crs">×</td><td>Text-based person retrieval from attribute descriptions to natural language queries</td></tr>
+          <tr><td>Lin et al.</td><td>Inf. Fusion'26</td><td class="center chk">✓</td><td class="center crs">×</td><td class="center crs">×</td><td class="center crs">×</td><td class="center crs">×</td><td>Vision-language frameworks and adaptation strategies across person Re-ID tasks</td></tr>
+          <tr><td>Beyan et al.</td><td>Inf. Fusion'26</td><td class="center crs">×</td><td class="center crs">×</td><td class="center chk">✓</td><td class="center crs">×</td><td class="center crs">×</td><td>Animal Re-ID taxonomy, datasets, protocols, and progress toward universal models</td></tr>
+          <tr class="ours-row">
+            <td>Ours</td><td>Survey'26</td>
+            <td class="center chk">✓</td><td class="center chk">✓</td><td class="center chk">✓</td><td class="center chk">✓</td><td class="center chk">✓</td>
+            <td>Cross-object unsupervised synthesis: supervision construction, learning mechanisms, and VLMs</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== §03 TAXONOMY ============================== -->
+<section class="sec" id="taxonomy">
+  <div class="wrap">
+    <div class="kicker"><span class="num">§ 03</span> Structural Taxonomy</div>
+    <h2 class="sec-title">Five Research Areas &amp; Learning Mechanisms.</h2>
+    <p class="sec-lede">
+      Select any research area below to inspect how surrogate supervision is constructed, refined, and adapted to domain-specific constraints.
+    </p>
+
+    <div class="fig-frame">
+      <img src="assets/figs/fig2_taxonomy_organization.png" alt="Overall survey organization"/>
+      <div class="fig-cap"><b>Figure 2 (Survey).</b> Directed chapter architecture linking problem foundations and benchmark protocols to task-specific mechanisms, emerging animal/vessel tasks, VLM analysis, and future directions.</div>
+    </div>
+
+    <div class="tax-tabs" role="tablist">
+      <button class="tax-tab active" data-tax="image">01 · Image-Based</button>
+      <button class="tax-tab" data-tax="video">02 · Video Tracklets</button>
+      <button class="tax-tab" data-tax="crossmodal">03 · Cross-Modal (T2I &amp; VI)</button>
+      <button class="tax-tab" data-tax="scenario">04 · Scenario-Specific</button>
+      <button class="tax-tab" data-tax="emerging">05 · Vessel &amp; Animal</button>
+      <button class="tax-tab" data-tax="vlm">06 · VLM Paradigms</button>
+    </div>
+
+    <div class="tax-panel" id="taxPanel"></div>
+  </div>
+</section>
+
+<!-- ============================== §04 VLM & DUAL-CENTROID ============================== -->
+<section class="sec" id="vlm">
+  <div class="wrap">
+    <div class="kicker"><span class="num">§ 04</span> Vision-Language Guidance &amp; Experiment</div>
+    <h2 class="sec-title">Visual-Textual Dual-Centroid Supervision.</h2>
+    <p class="sec-lede">
+      In Section 6.4 of the survey, we present an illustrative USL experiment pairing visual cluster centroids one-to-one with feature-conditioned textual centroids under the <code>ClusterNCE</code> objective.
+    </p>
+
+    <div class="exp-grid">
+      <div class="fig-frame" style="margin-top:0;display:flex;flex-direction:column;justify-content:space-between">
+        <img src="assets/figs/fig9_dual_centroid.png" alt="Visual-textual dual-centroid framework"/>
+        <div class="fig-cap">
+          <b>Figure 9 (Survey §6.4).</b> Unlabeled multi-camera images are encoded by CLIP ViT-B/16 and clustered into pseudo-identities. Visual <code>[CLS]</code> tokens pass through a 3-layer MLP into <code>"A photo of [CLS] person"</code> and the CLIP text encoder to form textual centroids alongside visual centroids.
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div>
+          <span class="pill vlm">CLIP ViT-B/16 · USL Setting · Table 4</span>
+          <h3 style="font-family:var(--f-display);font-size:23px;margin:10px 0 6px">Retrieval mAP &amp; Rank-1 Comparison</h3>
+          <p style="margin:0;font-family:var(--f-ui);font-size:13.5px;color:var(--ink-2)">
+            Supplementing visual centroids with feature-conditioned textual centroids consistently improves mAP across all three person Re-ID benchmarks.
+          </p>
+
+          <div class="bar-group">
+            <div class="bar-head"><span>MSMT17 (mAP / Rank-1)</span><span class="delta">+1.2 mAP · +0.3 R1</span></div>
+            <div class="bar-row"><span>Pure-Visual</span><div class="bar-track"><div class="bar-fill base" style="width:60.6%"></div></div><span>60.6%</span></div>
+            <div class="bar-row"><span><b>Visual+Textual</b></span><div class="bar-track"><div class="bar-fill dual" style="width:61.8%"></div></div><span><b>61.8%</b></span></div>
+          </div>
+
+          <div class="bar-group">
+            <div class="bar-head"><span>Market-1501 (mAP / Rank-1)</span><span class="delta">+0.6 mAP · +0.4 R1</span></div>
+            <div class="bar-row"><span>Pure-Visual</span><div class="bar-track"><div class="bar-fill base" style="width:85.2%"></div></div><span>85.2%</span></div>
+            <div class="bar-row"><span><b>Visual+Textual</b></span><div class="bar-track"><div class="bar-fill dual" style="width:85.8%"></div></div><span><b>85.8%</b></span></div>
+          </div>
+
+          <div class="bar-group">
+            <div class="bar-head"><span>DukeMTMC-reID† (mAP / Rank-1)</span><span class="delta">+1.2 mAP · +0.3 R1</span></div>
+            <div class="bar-row"><span>Pure-Visual</span><div class="bar-track"><div class="bar-fill base" style="width:67.9%"></div></div><span>67.9%</span></div>
+            <div class="bar-row"><span><b>Visual+Textual</b></span><div class="bar-track"><div class="bar-fill dual" style="width:69.1%"></div></div><span><b>69.1%</b></span></div>
+          </div>
+        </div>
+
+        <div style="font-family:var(--f-ui);font-size:12.5px;color:var(--ink-3);padding-top:12px;border-top:1px dashed var(--rule)">
+          <b>Methodological caveat:</b> Because feature-conditioned prompts depend on visual embeddings and pseudo-label groups, textual centroids can still inherit upstream clustering errors without independent semantic verification.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== §05 INTERACTIVE PAPER EXPLORER ============================== -->
+<section class="sec" id="explorer">
+  <div class="wrap">
+    <div class="kicker"><span class="num">§ 05</span> Curated Literature</div>
+    <h2 class="sec-title">Interactive Method Explorer.</h2>
+    <p class="sec-lede">
+      Filter representative unsupervised Re-ID methods by research area, supervision assumption, target object, venue, or keyword.
+    </p>
+
+    <div class="toolbar">
+      <div class="filter-group">
+        <button class="chip active" data-area="All">All Areas</button>
+        <button class="chip" data-area="Image">Image</button>
+        <button class="chip" data-area="Video">Video</button>
+        <button class="chip" data-area="Cross-Modal">Cross-Modal</button>
+        <button class="chip" data-area="Scenario">Scenario</button>
+        <button class="chip" data-area="Emerging">Vessel &amp; Animal</button>
+        <button class="chip" data-area="VLM">VLM-Guided</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <span class="count-badge" id="paperCount"></span>
+        <label class="search-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" id="paperSearch" placeholder="Search method, venue, vehicle, shark, CVPR…"/>
+        </label>
+      </div>
+    </div>
+
+    <div class="paper-grid" id="paperGrid"></div>
+  </div>
+</section>
+
+<!-- ============================== §06 BENCHMARK ATLAS ============================== -->
+<section class="sec" id="datasets">
+  <div class="wrap">
+    <div class="kicker"><span class="num">§ 06</span> Benchmark Atlas</div>
+    <h2 class="sec-title">48 Audited Datasets &amp; Training Corpora.</h2>
+    <p class="sec-lede">
+      Harmonized statistics across persons, vehicles, maritime vessels, and wildlife/livestock—explicitly separating image counts, video tracklets, and paired captions.
+    </p>
+
+    <div class="toolbar">
+      <div class="filter-group">
+        <button class="chip active" data-dsobj="All">All (48)</button>
+        <button class="chip" data-dsobj="Person">Person</button>
+        <button class="chip" data-dsobj="Vehicle">Vehicle</button>
+        <button class="chip" data-dsobj="Animal">Animal (9)</button>
+        <button class="chip" data-dsobj="Vessel">Vessel (4)</button>
+        <button class="chip" data-dsobj="Cross-Modal">Cross-Modal</button>
+        <button class="chip" data-dsobj="Pretrain/Syn">Synthetic &amp; Unlabeled</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <span class="count-badge" id="datasetCount"></span>
+        <label class="search-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" id="datasetSearch" placeholder="Filter dataset, modality, species…"/>
+        </label>
+      </div>
+    </div>
+
+    <div class="table-card" style="margin-top:16px;max-height:540px;overflow-y:auto">
+      <table class="ed-table">
+        <thead style="position:sticky;top:0;z-index:2">
+          <tr>
+            <th>Dataset</th>
+            <th class="center">Year</th>
+            <th>Object</th>
+            <th>Category</th>
+            <th class="num-col">Samples</th>
+            <th class="num-col">IDs</th>
+            <th>Modality / Unit</th>
+            <th>Key Characteristics &amp; Protocol</th>
+          </tr>
+        </thead>
+        <tbody id="datasetBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== §07 CITATION ============================== -->
+<section class="sec" id="bibtex">
+  <div class="wrap">
+    <div class="kicker"><span class="num">§ 07</span> Citation</div>
+    <h2 class="sec-title">Cite This Survey.</h2>
+    <p class="sec-lede">
+      If our taxonomy, benchmark audit, or curated paper database is useful for your research, please cite our survey and star the repository.
+    </p>
+
+    <div class="bib-card">
+      <button class="copy-btn" id="copyBibBtn" onclick="copyBibtex()">Copy BibTeX</button>
+<pre id="bibCode" style="margin:0">@article{luo2026unsupervised_reid_survey,
+  title   = {Unsupervised Object Re-Identification: Recent Advances, Challenges, and Future Directions},
+  author  = {Luo, Jiachen and Collaborators},
+  journal = {Manuscript submitted to ACM Computing Surveys},
+  year    = {2026},
+  url     = {https://github.com/jackchen69/Awesome-Unsupervised-Object-Re-Identification}
+}</pre>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+    <span><b>Unsupervised Object Re-Identification Survey</b> · Companion Resource &amp; Benchmark Atlas</span>
+    <span>
+      <a href="https://github.com/jackchen69/Awesome-Unsupervised-Object-Re-Identification" target="_blank" rel="noopener" style="text-decoration:underline">GitHub Repository</a>
+      · <a href="#top" style="text-decoration:underline">Back to top ↑</a>
+    </span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lightboxImg" alt="Enlarged survey figure"/>
+</div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
